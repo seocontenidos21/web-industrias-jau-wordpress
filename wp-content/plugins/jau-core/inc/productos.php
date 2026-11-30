@@ -131,6 +131,38 @@ add_action(
 	}
 );
 
+/* Mapa del sitio: sin esas páginas (solo redirigen al catálogo)… */
+add_filter(
+	'wp_sitemaps_taxonomies',
+	function ( $taxonomias ) {
+		unset( $taxonomias['marca'], $taxonomias['presentacion'], $taxonomias['sabor'] );
+		return $taxonomias;
+	}
+);
+
+/* …y con el catálogo (/productos/) al inicio de la lista de productos. */
+add_filter(
+	'wp_sitemaps_posts_pre_url_list',
+	function ( $lista, $tipo, $pagina ) {
+		static $generando = false;
+		if ( null !== $lista || 'producto' !== $tipo || 1 !== (int) $pagina || $generando ) {
+			return $lista;
+		}
+		$catalogo  = get_post_type_archive_link( 'producto' );
+		$proveedor = wp_sitemaps_get_server()->registry->get_provider( 'posts' );
+		if ( ! $catalogo || ! $proveedor ) {
+			return $lista;
+		}
+		$generando = true; // La lista normal se pide al mismo proveedor, que vuelve a pasar por este filtro.
+		$lista     = $proveedor->get_url_list( 1, 'producto' );
+		$generando = false;
+		array_unshift( $lista, array( 'loc' => $catalogo ) );
+		return $lista;
+	},
+	10,
+	3
+);
+
 /**
  * Orden natural de presentaciones (250 mL, 400 mL, 500 mL, 1.5 L…).
  *
