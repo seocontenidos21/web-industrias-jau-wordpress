@@ -21,6 +21,7 @@ define( 'JAU_CORE_URL', plugin_dir_url( __FILE__ ) );
 require_once JAU_CORE_DIR . '/inc/empresa.php';
 require_once JAU_CORE_DIR . '/inc/productos.php';
 require_once JAU_CORE_DIR . '/inc/solicitudes.php';
+require_once JAU_CORE_DIR . '/inc/correo.php';
 
 /* Bloques dinámicos del plugin (sin compilación). */
 add_action(
