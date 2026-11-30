@@ -22,6 +22,7 @@ require_once JAU_CORE_DIR . '/inc/empresa.php';
 require_once JAU_CORE_DIR . '/inc/productos.php';
 require_once JAU_CORE_DIR . '/inc/solicitudes.php';
 require_once JAU_CORE_DIR . '/inc/correo.php';
+require_once JAU_CORE_DIR . '/inc/seguridad.php';
 
 /* Bloques dinámicos del plugin (sin compilación). */
 add_action(
